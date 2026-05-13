@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "ahmed.bn.tnv@gmail.com",
+      "password": "$2a$10$2yE632bC.7Nb5S5gibkSCeNR9LScV42ko0yYHzHBOZmBpk85ODITK",
+      "createdAt": "2026-05-13T09:14:30.976Z"
+    }
+  ],
+  "articles": [
+    {
+      "id": 1,
+      "title": "mini -blog article",
+      "content": "cette article juste pour test-2",
+      "authorId": 1,
+      "createdAt": "2026-05-13T09:15:20.918Z",
+      "updatedAt": "2026-05-13T09:15:34.008Z"
+    }
+  ],
+  "nextUserId": 2,
+  "nextArticleId": 2
+}

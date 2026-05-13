@@ -1,0 +1,563 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f7f3eb;
+  --text: #172019;
+  --muted: #69736b;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-solid: #fffaf0;
+  --border: rgba(23, 32, 25, 0.1);
+  --primary: #2f6f4e;
+  --primary-dark: #23553b;
+  --accent: #f4b860;
+  --danger: #d85b4a;
+  --success: #2f8f5b;
+  --shadow: 0 24px 70px rgba(33, 48, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(244, 184, 96, 0.38), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(47, 111, 78, 0.22), transparent 30rem),
+    linear-gradient(135deg, #fbf7ef 0%, #f3ecd9 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+#root {
+  width: 100%;
+}
+
+.app,
+.login-container {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.background-orb {
+  position: fixed;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  filter: blur(20px);
+  opacity: 0.26;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-one {
+  top: -8rem;
+  right: 8%;
+  background: var(--accent);
+}
+
+.orb-two {
+  left: -7rem;
+  bottom: -8rem;
+  background: var(--primary);
+}
+
+.app-header,
+.app-body,
+.login-card {
+  position: relative;
+  z-index: 1;
+}
+
+.app-header {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.app-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.app-header h1 span,
+.login-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1.1rem;
+  color: #fffaf0;
+  background: linear-gradient(135deg, var(--primary), #4c9467);
+  box-shadow: 0 14px 28px rgba(47, 111, 78, 0.24);
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.header-stats,
+.header-user,
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stat-badge,
+.header-user {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(33, 48, 38, 0.08);
+}
+
+.stat-badge {
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.stat-badge.done {
+  color: var(--success);
+  background: rgba(236, 255, 243, 0.8);
+}
+
+.header-user {
+  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.logout-btn,
+.todo-form button,
+.login-form button {
+  cursor: pointer;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 14px 26px rgba(47, 111, 78, 0.22);
+  font-weight: 800;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.logout-btn {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.logout-btn:hover,
+.todo-form button:hover,
+.login-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(47, 111, 78, 0.28);
+}
+
+.app-body {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.2rem 0 3rem;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.app-sidebar {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.sidebar-card,
+.list-panel,
+.login-card,
+.todo-item,
+.empty {
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.sidebar-card,
+.list-panel {
+  border-radius: 2rem;
+  padding: 1.4rem;
+}
+
+.sidebar-card h2,
+.list-header h2 {
+  margin-top: 0.25rem;
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+
+.highlight-card {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, rgba(47, 111, 78, 0.95), rgba(35, 85, 59, 0.92));
+  color: white;
+  overflow: hidden;
+}
+
+.highlight-card .eyebrow,
+.highlight-card .progress-copy {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.highlight-card h2 {
+  color: white;
+  font-size: 2.35rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.7rem;
+  margin: 1.25rem 0 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff3cf, var(--accent));
+  transition: width 0.25s ease;
+}
+
+.progress-copy {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.todo-form,
+.login-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.todo-form input,
+.login-form input,
+.edit-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  outline: none;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.82);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.todo-form input,
+.login-form input {
+  padding: 0.95rem 1rem;
+}
+
+.todo-form input:focus,
+.login-form input:focus,
+.edit-input:focus {
+  border-color: rgba(47, 111, 78, 0.45);
+  box-shadow: 0 0 0 4px rgba(47, 111, 78, 0.12);
+  background: white;
+}
+
+.todo-form button,
+.login-form button {
+  padding: 0.95rem 1.2rem;
+}
+
+.list-panel {
+  min-height: 540px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.loading-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 1.35rem;
+  box-shadow: 0 16px 42px rgba(33, 48, 38, 0.09);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 111, 78, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.todo-item span {
+  flex: 1;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.todo-item.completed {
+  background: rgba(239, 251, 243, 0.86);
+  border-color: rgba(47, 143, 91, 0.24);
+}
+
+.todo-item.completed span {
+  color: rgba(105, 115, 107, 0.7);
+  text-decoration: line-through;
+}
+
+.check-btn {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  background: #fff7e8;
+  font-size: 1.15rem;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.check-btn:hover {
+  transform: scale(1.06) rotate(-2deg);
+  background: #ffedc5;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.7rem 0.85rem;
+  font-weight: 650;
+}
+
+.edit-btn,
+.save-btn,
+.cancel-btn,
+.delete-btn {
+  padding: 0.62rem 0.78rem;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.edit-btn,
+.save-btn {
+  background: rgba(47, 111, 78, 0.1);
+  color: var(--primary-dark);
+}
+
+.cancel-btn,
+.delete-btn {
+  background: rgba(216, 91, 74, 0.1);
+  color: var(--danger);
+}
+
+.edit-btn:hover,
+.save-btn:hover,
+.cancel-btn:hover,
+.delete-btn:hover {
+  transform: translateY(-1px);
+}
+
+.edit-btn:hover,
+.save-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.cancel-btn:hover,
+.delete-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.empty {
+  border-style: dashed;
+  border-radius: 1.5rem;
+  color: var(--muted);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.login-container {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.login-card {
+  width: min(430px, 100%);
+  padding: 2rem;
+  border-radius: 2.2rem;
+  text-align: center;
+}
+
+.login-icon {
+  margin: 0 auto 1.1rem;
+}
+
+.login-card h1 {
+  margin-top: 0.2rem;
+  font-size: 2.6rem;
+  letter-spacing: -0.08em;
+}
+
+.login-card h2 {
+  max-width: 300px;
+  margin: 0.55rem auto 1.4rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.login-error {
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  color: var(--danger);
+  background: rgba(216, 91, 74, 0.1);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.login-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+.login-hint {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.login-hint strong {
+  color: var(--primary-dark);
+}
+
+@media (max-width: 880px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .app-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-header,
+  .app-body {
+    width: min(100% - 1rem, 1180px);
+  }
+
+  .header-right,
+  .header-stats,
+  .header-user,
+  .todo-item,
+  .todo-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header-user,
+  .stat-badge,
+  .logout-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .todo-item {
+    gap: 0.75rem;
+  }
+
+  .check-btn,
+  .todo-actions button {
+    width: 100%;
+  }
+
+  .sidebar-card,
+  .list-panel,
+  .login-card {
+    border-radius: 1.4rem;
+    padding: 1rem;
+  }
+}
